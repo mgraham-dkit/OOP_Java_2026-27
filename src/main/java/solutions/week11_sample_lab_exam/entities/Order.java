@@ -23,7 +23,7 @@ public class Order {
 
         for (Product orderedItem : orderedItems) {
             if(orderedItem != null){
-                orderedItems.add(orderedItem);
+                this.orderedItems.add(orderedItem);
             }
         }
     }
