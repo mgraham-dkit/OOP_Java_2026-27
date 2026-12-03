@@ -1,6 +1,5 @@
 package solutions.week11_sample_lab_exam.entities;
 
-import java.sql.Array;
 import java.util.ArrayList;
 
 public class Order {
@@ -67,7 +66,7 @@ public class Order {
             if(orderedItem instanceof SaleProduct saleItem){
                 total = total + saleItem.getSalePrice();
             }else{
-                total = total + orderedItem.getProductprice();
+                total = total + orderedItem.getProductPrice();
             }
         }
 
