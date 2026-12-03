@@ -10,12 +10,13 @@ public class Order {
     private ArrayList<Product> orderedItems;
 
     public Order(String customerName, ArrayList<Product> orderedItems) {
-        orderCount++;
-        this.orderId = orderCount;
-        if(customerName == null || customerName.isBlank()) {
+        if(isNull(customerName)) {
             System.out.println("Customer name cannot be blank. Defaulting to DEFAULT");
             customerName = "DEFAULT";
         }
+
+        orderCount++;
+        this.orderId = orderCount;
 
         this.customerName = customerName;
         this.orderedItems = new ArrayList<Product>();
@@ -25,6 +26,10 @@ public class Order {
                 orderedItems.add(orderedItem);
             }
         }
+    }
+
+    private static boolean isNull(String customerName) {
+        return customerName == null || customerName.isBlank();
     }
 
     public int getOrderId() {
@@ -81,6 +86,7 @@ public class Order {
         return saleItems;
     }
 
+    // Bonus method showing how to DO SOMETHING only with objects of a specific type
     public ArrayList<SaleProduct> getHalfOffItems(){
         ArrayList<SaleProduct> saleItems = new ArrayList<>();
 
