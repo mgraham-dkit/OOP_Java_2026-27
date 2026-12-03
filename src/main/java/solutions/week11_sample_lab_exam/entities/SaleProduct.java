@@ -44,7 +44,7 @@ public class SaleProduct extends Product{
     }
 
     public double getSalePrice(){
-        double totalDiscount = this.getProductprice() * (discount/100);
-        return this.getProductprice() - totalDiscount;
+        double totalDiscount = this.getProductPrice() * (discount/100);
+        return this.getProductPrice() - totalDiscount;
     }
 }

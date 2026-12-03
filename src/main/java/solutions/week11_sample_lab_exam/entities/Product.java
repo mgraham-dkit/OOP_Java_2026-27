@@ -7,8 +7,21 @@ public class Product {
     private double productPrice;
 
     public Product(String productId, String productName, String productCategory, double productPrice) {
+        String prefix = "PROD_";
+        if(isNullString(productId)){
+            System.out.println("ID cannot be blank. Defaulting to PROD_DEFAULT");
+            productName = prefix + "DEFAULT";
+        }else if(!productId.toUpperCase().startsWith(prefix)){
+            System.out.println("All product IDs must begin with " + prefix + ". Amending product ID to " + (prefix + productId) + ".");
+            productId = prefix + productId;
+        }
 
-        if(productcategory == null || productcategory.isBlank()){
+        if(isNullString(productName)){
+            System.out.println("Name cannot be blank. Defaulting to DEFAULT");
+            productName = "DEFAULT";
+        }
+
+        if(isNullString(productCategory)){
             System.out.println("Category cannot be blank. Defaulting to DEFAULT");
             productCategory = "DEFAULT";
         }
